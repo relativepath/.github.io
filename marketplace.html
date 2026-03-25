@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Browse and search the Retro Jake's marketplace. Find retro games, consoles, and collectibles across all platforms.">
+    <title>Marketplace – RetroJakesOnline</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+</head>
+
+<body>
+
+    <!-- ═══ HEADER ═══ -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">
+                <span class="retro">RETRO </span><span class="jakes">JAKE</span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+                <span></span><span></span><span></span>
+            </button>
+
+            <nav class="main-nav" id="mainNav">
+                <a href="index.html">Home</a>
+                <a href="marketplace.html">Shop by Category</a>
+                <a href="marketplace.html" class="active">Marketplace</a>
+                <a href="index.html#contact">Contact</a>
+                <a href="index.html#rewards">Rewards</a>
+            </nav>
+
+            <div class="header-actions">
+                <button id="searchFocusBtn" aria-label="Search">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                </button>
+                <a href="#" aria-label="Account">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg>
+                </a>
+                <button class="cart-btn" aria-label="Cart">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="1" />
+                        <circle cx="20" cy="21" r="1" />
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                    </svg>
+                    <span class="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ═══ MARKETPLACE HERO ═══ -->
+    <section class="marketplace-hero">
+        <div class="container">
+            <h1>🕹️ Marketplace</h1>
+            <p>Browse our full inventory of retro games, consoles, and collectibles</p>
+            <div class="marketplace-search-bar">
+                <span class="search-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                </span>
+                <input type="text" id="marketplaceSearch" placeholder="Search games, consoles, accessories..."
+                    autocomplete="off">
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ MARKETPLACE LAYOUT ═══ -->
+    <div class="container">
+        <div class="marketplace-layout">
+
+            <!-- SIDEBAR FILTERS -->
+            <aside class="filters-sidebar" id="filtersSidebar">
+
+                <!-- Platform Filter -->
+                <div class="filter-section" id="platformFilters">
+                    <h3>🎮 Platform</h3>
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Category Filter -->
+                <div class="filter-section" id="categoryFilters">
+                    <h3>📁 Category</h3>
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Price Range -->
+                <div class="filter-section">
+                    <h3>💲 Price Range</h3>
+                    <div class="price-range-display">
+                        <span>$0</span>
+                        <span id="maxPriceDisplay">$200</span>
+                    </div>
+                    <input type="range" class="price-slider" id="priceSlider" min="0" max="200" value="200" step="5">
+                </div>
+
+                <!-- Condition Filter -->
+                <div class="filter-section" id="conditionFilters">
+                    <h3>✨ Condition</h3>
+                    <!-- Populated by JS -->
+                </div>
+
+            </aside>
+
+            <!-- MAIN CONTENT -->
+            <main>
+                <!-- Active Filters -->
+                <div class="active-filters" id="activeFilters"></div>
+
+                <!-- Results Header -->
+                <div class="results-header">
+                    <div class="results-count" id="resultsCount">
+                        Showing <span>0</span> products
+                    </div>
+                    <select class="sort-select" id="sortSelect">
+                        <option value="newest">Newest First</option>
+                        <option value="price-low">Price: Low → High</option>
+                        <option value="price-high">Price: High → Low</option>
+                        <option value="name-az">Name: A → Z</option>
+                        <option value="name-za">Name: Z → A</option>
+                    </select>
+                </div>
+
+                <!-- Products Grid -->
+                <div class="products-grid" id="productsGrid">
+                    <!-- Populated by JS -->
+                </div>
+            </main>
+
+        </div>
+    </div>
+
+    <!-- ═══ FOOTER ═══ -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <span class="retro">RETRO </span><span class="jakes">JAKE</span>
+                    </div>
+                    <p>The classics you grew up with — shipped right to your door.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Shop</h4>
+                    <ul>
+                        <li><a href="marketplace.html">All Products</a></li>
+                        <li><a href="marketplace.html?category=games">Games</a></li>
+                        <li><a href="marketplace.html?category=consoles">Consoles</a></li>
+                        <li><a href="marketplace.html?category=accessories">Accessories</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Info</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Shipping Policy</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Follow Us</h4>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook">📘</a>
+                        <a href="#" aria-label="Instagram">📸</a>
+                        <a href="#" aria-label="Twitter">🐦</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span class="copyright">© 2026 RetroJakesOnline. All rights reserved.</span>
+                <div class="payment-icons">
+                    <span class="payment-icon">VISA</span>
+                    <span class="payment-icon">MC</span>
+                    <span class="payment-icon">AMEX</span>
+                    <span class="payment-icon">PAYPAL</span>
+                    <span class="payment-icon">APPLE PAY</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ═══ RETRO XP BUTTON ═══ -->
+    <a href="index.html#rewards" class="retro-xp-btn">
+        🎮 Retro XP
+    </a>
+
+    <script src="js/inventory.js"></script>
+    <script src="js/marketplace.js"></script>
+</body>
+
+</html>
